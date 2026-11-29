@@ -68,8 +68,12 @@ public final class TargetManifest1673ProfileTest {
     @Test public void malformedHostUpgradeAndUnknownNavigationContractRejectManifest() throws Exception {
         for (boolean navigation : new boolean[]{false, true}) {
             JSONObject root = new JSONObject(new String(TestManifests.rawBytes(), StandardCharsets.UTF_8));
-            JSONObject targets = root.getJSONArray("profiles").getJSONObject(root.getJSONArray("profiles").length()-1)
-                    .getJSONObject("targets");
+            JSONObject targets = null;
+            for (int i = 0; i < root.getJSONArray("profiles").length(); i++) {
+                JSONObject candidate = root.getJSONArray("profiles").getJSONObject(i);
+                if (candidate.getLong("versionCode") == 2611121L) targets = candidate.getJSONObject("targets");
+            }
+            assertNotNull(targets);
             if (navigation) targets.getJSONObject("bottomNavigation").put("contract", "unverified");
             else targets.getJSONObject("hostUpgrade").remove("justMethod");
             try {

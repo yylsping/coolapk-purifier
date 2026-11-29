@@ -19,9 +19,15 @@ final class BottomNavigationTargetSpec {
     final boolean genericGlass;
     final String glassRendererOwner, slotsOwner;
     final List<String> glassRendererParams, slotsParams;
+    final NavigationObserverGuard.Spec observerGuard;
 
     private BottomNavigationTargetSpec(JSONObject json) throws TargetManifest.ManifestException {
         rendererOwner = required(json, "rendererOwner");
+        if (json.has("observerGuard") && !(json.opt("observerGuard") instanceof JSONObject)) {
+            throw new TargetManifest.ManifestException("invalid bottomNavigation observerGuard");
+        }
+        observerGuard = json.has("observerGuard")
+                ? new NavigationObserverGuard.Spec(json.optJSONObject("observerGuard")) : null;
         String contract = json.optString("contract", "liquid");
         if (!"liquid".equals(contract) && !"genericGlass".equals(contract)) {
             throw new TargetManifest.ManifestException("unknown bottomNavigation contract=" + contract);

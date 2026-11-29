@@ -13,7 +13,8 @@ public final class HostUpgradeProfileTest {
                 {2609291L,"q32","\u087b","\u0795","\u0789","\u09fc","\u09fc"},
                 {2610162L,"x62","\u087c","\u0795","\u0789","\u0f88","\u09fc"},
                 {2610291L,"y72","\u087c","\u079a","\u0789","\u0f88","\u09fc"},
-                {2611121L,"kc2","\u087e","\u079a","\u078d","\u0f88","\u0c80"}};
+                {2611121L,"kc2","\u087e","\u079a","\u078d","\u0f88","\u0c80"},
+                {2611261L,"pb2","\u087e","\u079a","\u078d","\u0f88","\u0cf1"}};
         for (Object[] row : expected) {
             HostUpgradeTargetSpec spec = TestManifests.manifest().validatedProfileFor((Long) row[0]).hostUpgrade;
             assertNotNull(spec);

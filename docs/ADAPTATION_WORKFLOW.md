@@ -129,6 +129,12 @@ observe-only 层对应的 UI terminal。16.7.0 的静态与实机验证概况见
 页面后的镜片与文字颜色，以及 Release 混淆后的宿主函数接口名称，见
 [16.7.3 适配记录](ADAPTATION_16_7_3.md)。
 
+16.7.4 另有精确版本的 `bottomNavigation.observerGuard` 子契约，不由生成器
+自动生成。必须核对宿主 binder 与真实观察器注册表；不能复制到其他版本。
+底栏组合矩阵之外，还须测试「隐藏首页冷启动 → 返回进入隐藏首页 → 再切回
+可见页面」的完整生命周期。单次点击与组合矩阵无法覆盖此路径，见
+[16.7.4 适配记录](ADAPTATION_16_7_4.md)。
+
 ## Dynamic promotion requirements
 
 一个 `MANIFEST_EXACT` target 只有满足以下**全部**条件，才允许未来改为

@@ -34,6 +34,7 @@ final class BottomNavigationHooks {
     static final String LAYOUT_HOOK_ID = "coolapk-bottom-navigation-layout";
     static final String CONTENT_HOOK_ID = "coolapk-bottom-navigation-content";
     static final String PANEL_HOOK_ID = "coolapk-bottom-navigation-panel";
+    static final String OBSERVER_HOOK_ID = "coolapk-bottom-navigation-observer";
     private final List<HookHandle> handles = new ArrayList<>();
     private final BottomNavigationOwnedLists ownedLists = new BottomNavigationOwnedLists();
     private final ThreadLocal<Boolean> hiddenSelection = new ThreadLocal<>();
@@ -211,6 +212,17 @@ final class BottomNavigationHooks {
                             return result;
                         }));
             }
+            if (selection.hidden(BottomNavigationSelection.Item.HOME) && target.observerGuard != null) {
+                handles.add(module.hook(target.observerGuard.bind).setExceptionMode(ExceptionMode.PROTECTIVE)
+                        .setId(OBSERVER_HOOK_ID).intercept(chain -> {
+                            if (installed && target.observerGuard.repair(chain.getThisObject())) {
+                                log.info("bottomNavigation staleObserverPairCleared=true registryMembership=false");
+                            }
+                            return chain.proceed();
+                        }));
+                ledger.record(HookLedger.Layer.BUSINESS, "bottomNavigation", OBSERVER_HOOK_ID,
+                        target.observerGuard.bind.toGenericString());
+            }
             installed = true;
             ledger.record(HookLedger.Layer.BUSINESS, "bottomNavigation", MODEL_HOOK_ID,
                     target.modelConstructor.toGenericString());
@@ -235,16 +247,18 @@ final class BottomNavigationHooks {
             return InstallResult.INSTALLED;
         } catch (Throwable failure) {
             installed = false;
-            String[] ids = spec.legacy()
-                    ? new String[]{MODEL_HOOK_ID, DATA_HOOK_ID, RENDER_HOOK_ID, SELECTION_HOOK_ID,
-                            CONTENT_HOOK_ID, PANEL_HOOK_ID, LAYOUT_HOOK_ID, SETTINGS_HOOK_ID}
-                    : new String[]{MODEL_HOOK_ID, DATA_HOOK_ID, RENDER_HOOK_ID, SELECTION_HOOK_ID,
-                            CONTENT_HOOK_ID, LAYOUT_HOOK_ID, SETTINGS_HOOK_ID};
+            List<String> ids = new ArrayList<>(spec.legacy()
+                    ? Arrays.asList(MODEL_HOOK_ID, DATA_HOOK_ID, RENDER_HOOK_ID, SELECTION_HOOK_ID,
+                            CONTENT_HOOK_ID, PANEL_HOOK_ID, LAYOUT_HOOK_ID)
+                    : Arrays.asList(MODEL_HOOK_ID, DATA_HOOK_ID, RENDER_HOOK_ID, SELECTION_HOOK_ID,
+                            CONTENT_HOOK_ID, LAYOUT_HOOK_ID));
+            if ((hiddenMask & BottomNavigationSelection.Item.MINE.bit()) != 0) ids.add(SETTINGS_HOOK_ID);
+            ids.add(OBSERVER_HOOK_ID);
             for (int i = 0; i < handles.size(); i++) {
-                ledger.record(HookLedger.Layer.BUSINESS, "bottomNavigation", ids[i], "partial install");
+                ledger.record(HookLedger.Layer.BUSINESS, "bottomNavigation", ids.get(i), "partial install");
                 try {
                     handles.get(i).unhook();
-                    ledger.retire(ids[i], "installRollback");
+                    ledger.retire(ids.get(i), "installRollback");
                 } catch (Throwable cleanup) {
                     log.error("bottomNavigation partial hook cleanup failed; interceptor inert", cleanup);
                 }
@@ -447,6 +461,7 @@ final class BottomNavigationHooks {
     }
 
     static final class Runtime {
+        final NavigationObserverGuard observerGuard;
         final Method renderer, glassRenderer, slotsRenderer, layoutCalculator, densityGetter,
                 currentItemGetter, dataListGetter, refreshData, getValue, setValue, invoke, panelRenderer;
         final Constructor<?> modelConstructor, configConstructor, postConstructor, headerConstructor,
@@ -464,6 +479,7 @@ final class BottomNavigationHooks {
         final long unspecifiedColor;
         Runtime(BottomNavigationTargetSpec spec, ClassLoader loader, Method renderer) throws ReflectiveOperationException {
             this.renderer = renderer;
+            observerGuard = spec.observerGuard == null ? null : NavigationObserverGuard.verify(spec.observerGuard, loader);
             legacy = spec.legacy();
             genericGlass = spec.genericGlass;
             if (genericGlass && legacy) throw new NoSuchMethodException("generic glass top shape");
