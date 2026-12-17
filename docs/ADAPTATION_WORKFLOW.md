@@ -43,9 +43,9 @@ manifest 不可用，而不是静默降级为部分可用。`status=draft` 的 p
 
 ## 适配步骤
 
-当前 generator 扫描 8 个 target key，并不覆盖一个完整 profile 的全部
-14 个 target。`detailSponsorUi`、`topicDeviceRecommendUi`、
-`autoCommentPrompt`、`relatedData`、`relatedIconListUi`、`relatedContentUi`
+当前 generator 扫描 8 个 target key，完整 profile 有 16 个 target。
+`detailSponsorUi`、`topicDeviceRecommendUi`、`autoCommentPrompt`、
+`relatedData`、`relatedIconListUi`、`relatedContentUi`、`bottomNavigation`、`hostUpgrade`
 仍须分别审查。不要把生成的 draft 直接当作完整 profile，尤其不能漏掉
 observe-only 层对应的 UI terminal。16.7.0 的静态与实机验证概况见
 [适配说明](ADAPTATION_16_7_0.md)。
@@ -134,6 +134,10 @@ observe-only 层对应的 UI terminal。16.7.0 的静态与实机验证概况见
 底栏组合矩阵之外，还须测试「隐藏首页冷启动 → 返回进入隐藏首页 → 再切回
 可见页面」的完整生命周期。单次点击与组合矩阵无法覆盖此路径，见
 [16.7.4 适配记录](ADAPTATION_16_7_4.md)。
+
+16.7.5 的头像容器、相关推荐回调和内容绑定方法都发生了漂移，部分旧字段名
+仍存在，但类型已变。应结合赋值位置、字段类型、绑定参数及实际点击复核。
+新版观察器绑定点也要单独确认，见 [16.7.5 适配记录](ADAPTATION_16_7_5.md)。
 
 ## Dynamic promotion requirements
 

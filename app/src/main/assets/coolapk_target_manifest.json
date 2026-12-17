@@ -1726,6 +1726,286 @@
           "manualCheckMethod": "ྈ"
         }
       }
+    },
+    {
+      "versionCode": 2612081,
+      "versionName": "16.7.5",
+      "status": "validated",
+      "targets": {
+        "relatedData": {
+          "kind": "relatedData",
+          "ownerClass": "com.coolapk.market.model.$$AutoValue_Feed",
+          "methodName": "getRelatedData",
+          "returnType": "java.util.List"
+        },
+        "relatedIconListUi": {
+          "kind": "relatedIconListUi",
+          "ownerClass": "com.coolapk.market.viewholder.ޔ",
+          "methodName": "ޅ",
+          "holderClass": "com.coolapk.market.viewholder.ؠ",
+          "callbackField": "Ԯ",
+          "callbackClass": "com.coolapk.market.viewholder.ؠ$Ϳ",
+          "fragmentField": "Ԫ",
+          "fragmentBaseClass": "com.coolapk.market.view.cardlist.EntityListFragment",
+          "hostFragmentClass": "com.coolapk.market.view.feed.reply.FeedDetailFragmentV8",
+          "bindingComponentClass": "androidx.databinding.DataBindingComponent",
+          "viewHolderClass": "androidx.recyclerview.widget.RecyclerView$ViewHolder",
+          "cardClass": "com.coolapk.market.model.EntityCard",
+          "cardTemplateGetter": "getEntityTemplate",
+          "cardTemplate": "iconListCard",
+          "entitiesGetter": "getEntities",
+          "entityClass": "com.coolapk.market.model.Entity",
+          "entityTypeGetter": "getEntityType",
+          "promotionEntityType": "goods",
+          "singleRecommendEntityType": "topic"
+        },
+        "relatedContentUi": {
+          "kind": "relatedContentUi",
+          "ownerClass": "com.coolapk.market.view.feed.reply.Ԯ",
+          "methodName": "ޒ",
+          "dataClass": "com.coolapk.market.model.HolderItem",
+          "entityTypeGetter": "getEntityType",
+          "entityType": "ENTITY_TYPE_BIND_GOODS",
+          "bindingComponentClass": "androidx.databinding.DataBindingComponent",
+          "viewModelClass": "com.coolapk.market.view.feed.reply.FeedDetailV13ViewModel",
+          "viewHolderClass": "androidx.recyclerview.widget.RecyclerView$ViewHolder"
+        },
+        "detailSponsor": {
+          "kind": "detailSponsor",
+          "methodName": "getDetailSponsorCard",
+          "ownerClass": "com.coolapk.market.model.$$AutoValue_Feed",
+          "returnType": "com.coolapk.market.model.Entity"
+        },
+        "detailSponsorUi": {
+          "kind": "detailSponsorUi",
+          "ownerClass": "com.coolapk.market.view.ad.ׯ",
+          "methodName": "ޅ",
+          "layoutField": "ކ",
+          "entityClass": "com.coolapk.market.model.Entity",
+          "entityTemplateGetter": "getEntityTemplate",
+          "entityTemplate": "sponsorForFeedDetail",
+          "adHelperClass": "com.coolapk.market.view.ad.EntityAdHelper",
+          "bindingComponentClass": "androidx.databinding.DataBindingComponent",
+          "viewHolderClass": "androidx.recyclerview.widget.RecyclerView$ViewHolder"
+        },
+        "replySponsor": {
+          "kind": "replySponsor",
+          "ownerClass": "gi5",
+          "methodName": "ޅ",
+          "layoutField": "ވ",
+          "entityClass": "com.coolapk.market.model.Entity",
+          "entityTemplateGetter": "getEntityTemplate",
+          "entityTemplate": "feedDetailReplySponsorCard",
+          "adHelperClass": "com.coolapk.market.view.ad.EntityAdHelper",
+          "bindingComponentClass": "androidx.databinding.DataBindingComponent",
+          "viewHolderClass": "androidx.recyclerview.widget.RecyclerView$ViewHolder"
+        },
+        "sameTopic": {
+          "eventClass": "ln7",
+          "entityClass": "com.coolapk.market.model.Entity",
+          "entityTemplate": "feedRecommendListCard",
+          "kind": "sameTopic",
+          "semanticMethod": "ຈ",
+          "entityTemplateGetter": "getEntityTemplate",
+          "ownerClass": "com.coolapk.market.view.cardlist.MainV8ListFragment",
+          "cardGetter": "Ԩ",
+          "ownerParentClass": "com.coolapk.market.view.cardlist.EntityListFragment",
+          "eventHandler": "onInsertRecommendListEvent",
+          "anchorGetter": "Ϳ"
+        },
+        "topicDeviceRecommend": {
+          "parameterTypes": [
+            "com.coolapk.market.model.Feed",
+            "gw4",
+            "androidx.compose.runtime.Composer",
+            "int"
+          ],
+          "kind": "staticAssembler",
+          "methodName": "ލ",
+          "ownerClass": "gw4",
+          "returnType": "kotlin.Unit"
+        },
+        "autoComment": {
+          "parameterTypes": [
+            "com.coolapk.market.view.cardlist.EntityListFragment"
+          ],
+          "kind": "staticAssembler",
+          "methodName": "Ϳ",
+          "ownerClass": "com.coolapk.market.view.cardlist.component.RecyclerViewItemFullVisibleControllerKt",
+          "returnType": "void"
+        },
+        "autoCommentPrompt": {
+          "kind": "staticAssembler",
+          "ownerClass": "com.coolapk.market.view.cardlist.component.RecyclerViewItemFullVisibleControllerKt$addAutoShowFeedCommentView$1",
+          "methodName": "Ԫ",
+          "parameterTypes": [
+            "com.coolapk.market.view.cardlist.EntityListFragment",
+            "kotlin.ranges.IntRange"
+          ],
+          "returnType": "kotlin.Unit"
+        },
+        "topicDeviceRecommendUi": {
+          "kind": "staticAssembler",
+          "ownerClass": "qc5",
+          "methodName": "ԭ",
+          "parameterTypes": [
+            "androidx.compose.ui.Modifier",
+            "com.coolapk.market.model.FeedTarget",
+            "com.coolapk.market.view.feed.reply.FeedDetailV13ViewModel",
+            "androidx.compose.runtime.Composer",
+            "int"
+          ],
+          "returnType": "void"
+        },
+        "searchHotCapsuleUi": {
+          "kind": "searchHotCapsuleUi",
+          "ownerClass": "q00",
+          "methodName": "ޅ",
+          "dataClass": "java.lang.Object",
+          "cardClass": "com.coolapk.market.model.Card",
+          "entityTemplateGetter": "getEntityTemplate",
+          "entityTemplate": "capsuleListCard",
+          "urlGetter": "getUrl",
+          "urlContains": "contentEntityType=hotSearch",
+          "constructorParams": [
+            "android.view.View",
+            "androidx.databinding.DataBindingComponent"
+          ],
+          "viewHolderClass": "androidx.recyclerview.widget.RecyclerView$ViewHolder",
+          "layoutName": "item_capsule_list"
+        },
+        "searchHotWordsUi": {
+          "kind": "searchHotWordsUi",
+          "ownerClass": "tyf",
+          "methodName": "ޅ",
+          "dataClass": "java.lang.Object",
+          "cardClass": "com.coolapk.market.model.Card",
+          "entityTemplateGetter": "getEntityTemplate",
+          "entityTemplate": "hotSearch",
+          "urlGetter": "getUrl",
+          "urlContains": "",
+          "constructorParams": [
+            "android.view.View",
+            "androidx.databinding.DataBindingComponent",
+            "rr7"
+          ],
+          "viewHolderClass": "androidx.recyclerview.widget.RecyclerView$ViewHolder",
+          "layoutName": "search_hot"
+        },
+        "searchHotRankingsUi": {
+          "kind": "searchHotRankingsUi",
+          "ownerClass": "syf",
+          "methodName": "ޅ",
+          "dataClass": "java.lang.Object",
+          "cardClass": "com.coolapk.market.model.Card",
+          "entityTemplateGetter": "getEntityTemplate",
+          "entityTemplate": "searchHotListCard",
+          "urlGetter": "getUrl",
+          "urlContains": "",
+          "constructorParams": [
+            "android.view.View",
+            "androidx.databinding.DataBindingComponent",
+            "rr7",
+            "je4"
+          ],
+          "viewHolderClass": "androidx.recyclerview.widget.RecyclerView$ViewHolder",
+          "layoutName": "search_hot_list_card"
+        },
+        "bottomNavigation": {
+          "rendererOwner": "com.coolapk.market.widget.compose.liquid.Ϳ",
+          "rendererMethod": "Ԭ",
+          "glassRendererMethod": "ֈ",
+          "layoutOwner": "com.coolapk.market.widget.compose.liquid.LiquidGlassTabPanelKt",
+          "layoutMethod": "ࢳ",
+          "slotsMethod": "ԩ",
+          "refreshDataMethod": "Ԯ",
+          "rendererParams": [
+            "java.util.List",
+            "re9",
+            "int",
+            "kotlin.jvm.functions.Function1",
+            "androidx.compose.ui.Modifier",
+            "cf9",
+            "sj9",
+            "nj9",
+            "rj9",
+            "com.coolapk.market.widget.compose.liquid.Ԭ",
+            "se9",
+            "androidx.compose.runtime.Composer",
+            "int",
+            "int",
+            "int"
+          ],
+          "configClass": "re9",
+          "itemClass": "en",
+          "postSlotClass": "cf9",
+          "viewModelClass": "com.coolapk.market.view.main.navigation.MainViewModel",
+          "currentItemGetter": "ԫ",
+          "dataListGetter": "Ԫ",
+          "helperClass": "com.coolapk.market.view.main.navigation.Ϳ",
+          "listGetter": "ՠ",
+          "instanceField": "Ϳ",
+          "headerClass": "com.coolapk.market.widget.SearchAppHeader",
+          "avatarContainerField": "ޑ",
+          "contract": "genericGlass",
+          "glassRendererOwner": "w12",
+          "slotsOwner": "w12",
+          "glassRendererParams": [
+            "int",
+            "java.util.List",
+            "int",
+            "kotlin.jvm.functions.Function1",
+            "androidx.compose.ui.Modifier",
+            "java.lang.Integer",
+            "sj9",
+            "nj9",
+            "long",
+            "long",
+            "rj9",
+            "com.coolapk.market.widget.compose.liquid.Ԭ",
+            "kotlin.jvm.functions.Function5",
+            "kotlin.jvm.functions.Function6",
+            "androidx.compose.runtime.Composer",
+            "int",
+            "int",
+            "int"
+          ],
+          "slotsParams": [
+            "int",
+            "java.util.List",
+            "int",
+            "java.lang.Integer",
+            "kotlin.jvm.functions.Function5",
+            "kotlin.jvm.functions.Function6",
+            "long",
+            "long",
+            "androidx.compose.foundation.layout.BoxScope",
+            "vj9",
+            "kotlin.jvm.functions.Function1",
+            "com.coolapk.market.widget.compose.liquid.LiquidGlassTabContentLayer",
+            "kotlin.jvm.functions.Function0",
+            "androidx.compose.runtime.Composer",
+            "int"
+          ],
+          "observerGuard": {
+            "ownerClass": "pc6",
+            "bindMethod": "ހ",
+            "fragmentInterface": "bkk",
+            "adapterField": "ԯ",
+            "observerField": "ՠ"
+          }
+        },
+        "hostUpgrade": {
+          "checkOwner": "xk2",
+          "kind": "hostUpgrade",
+          "downloadMethod": "ೱ",
+          "checkMethod": "ࡾ",
+          "observableClass": "rx.Ԫ",
+          "justMethod": "ޚ",
+          "popupMethod": "ލ",
+          "manualCheckMethod": "ྈ"
+        }
+      }
     }
   ]
 }
